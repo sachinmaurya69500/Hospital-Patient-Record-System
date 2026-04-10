@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/patient.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 backdrop-blur sm:p-8">
+    <p class="text-sm font-medium uppercase tracking-[0.3em] text-sky-300">Patient Portal</p>
+    <h2 class="mt-4 text-3xl font-semibold text-white">View your decrypted health records</h2>
+    <p class="mt-3 text-sm leading-7 text-slate-400">This page loads the signed-in patient’s own records from <span class="text-slate-200">/my-health-portal</span>. The backend decrypts the protected fields before sending them to the browser.</p>
+    <button id="loadPortalButton" type="button" class="mt-5 inline-flex items-center justify-center rounded-2xl bg-sky-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-sky-300">Load portal</button>
+  </section>
+
+  <section class="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur sm:p-8">
+    <h3 class="text-xl font-semibold text-white">My records</h3>
+    <div id="portalMessage" class="mt-4 rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-300">Click load portal to fetch your records.</div>
+    <div id="portalRecords" class="mt-6 space-y-4"></div>
+  </section>
+</div>
+{% endblock %}

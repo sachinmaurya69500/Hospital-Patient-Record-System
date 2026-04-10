@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="grid flex-1 gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+  <section class="hero-panel flex items-end rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur">
+    <div class="max-w-2xl">
+      <p class="text-sm font-medium uppercase tracking-[0.3em] text-sky-300">Modern secure workflow</p>
+      <h2 class="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">Role-based access, encrypted records, and audit-ready operations.</h2>
+      <p class="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+        Sign in as a doctor or patient. The backend sends a mock OTP, then the browser completes verification through JSON APIs without a page refresh.
+      </p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="info-card rounded-2xl border border-white/10 bg-slate-900/60 p-4">
+          <p class="text-sm text-slate-400">Auth</p>
+          <p class="mt-1 font-medium text-white">Hashed passwords + OTP</p>
+        </div>
+        <div class="info-card rounded-2xl border border-white/10 bg-slate-900/60 p-4">
+          <p class="text-sm text-slate-400">Data</p>
+          <p class="mt-1 font-medium text-white">Fernet-encrypted fields</p>
+        </div>
+        <div class="info-card rounded-2xl border border-white/10 bg-slate-900/60 p-4">
+          <p class="text-sm text-slate-400">Audit</p>
+          <p class="mt-1 font-medium text-white">Doctor reads and writes logged</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 backdrop-blur sm:p-8">
+    <div class="mb-6">
+      <h3 class="text-2xl font-semibold text-white">Sign in</h3>
+      <p class="mt-2 text-sm text-slate-400">This form posts to <span class="text-slate-200">/api/login</span> without a page refresh.</p>
+    </div>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="email" class="mb-2 block text-sm font-medium text-slate-200">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20" placeholder="doctor@hospital.local">
+      </div>
+      <div>
+        <label for="password" class="mb-2 block text-sm font-medium text-slate-200">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20" placeholder="Enter your password">
+      </div>
+      <button type="submit" class="inline-flex w-full items-center justify-center rounded-2xl bg-emerald-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:ring-offset-2 focus:ring-offset-slate-950">
+        Continue
+      </button>
+    </form>
+
+    <div id="loginMessage" class="mt-5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+      Ready for login.
+    </div>
+
+    <div class="mt-6 border-t border-white/10 pt-5 text-sm text-slate-400">
+      New here? <a class="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200" href="{{ url_for('register_page') }}">Create an account first</a>.
+    </div>
+  </section>
+</div>
+{% endblock %}

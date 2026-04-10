@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/doctor.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+  <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 backdrop-blur sm:p-8">
+    <p class="text-sm font-medium uppercase tracking-[0.3em] text-sky-300">Doctor Console</p>
+    <h2 class="mt-4 text-3xl font-semibold text-white">Search patients and add encrypted records</h2>
+    <p class="mt-3 text-sm leading-7 text-slate-400">This screen uses the JSON API in <span class="text-slate-200">app.py</span> to search patients, encrypt diagnosis and prescription fields, and write an audit log entry on create/read.</p>
+
+    <form id="searchPatientForm" class="mt-6 space-y-4">
+      <div>
+        <label for="patientQuery" class="mb-2 block text-sm font-medium text-slate-200">Patient search</label>
+        <input id="patientQuery" name="patientQuery" type="text" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20" placeholder="Patient ID, email, or name">
+      </div>
+      <button type="submit" class="inline-flex w-full items-center justify-center rounded-2xl bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300">Search patient</button>
+    </form>
+
+    <div id="patientSearchMessage" class="mt-5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">Search for a patient to load their records.</div>
+  </section>
+
+  <section class="space-y-6">
+    <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur">
+      <h3 class="text-xl font-semibold text-white">Add record</h3>
+      <form id="addRecordForm" class="mt-4 space-y-4">
+        <div>
+          <label for="recordPatientId" class="mb-2 block text-sm font-medium text-slate-200">Patient MongoDB ID</label>
+          <input id="recordPatientId" name="recordPatientId" type="text" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20" placeholder="Paste patient _id here">
+        </div>
+        <div>
+          <label for="diagnosis" class="mb-2 block text-sm font-medium text-slate-200">Diagnosis</label>
+          <textarea id="diagnosis" name="diagnosis" rows="4" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20" placeholder="Diagnosis details"></textarea>
+        </div>
+        <div>
+          <label for="prescription" class="mb-2 block text-sm font-medium text-slate-200">Prescription</label>
+          <textarea id="prescription" name="prescription" rows="4" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20" placeholder="Prescription details"></textarea>
+        </div>
+        <div>
+          <label for="notes" class="mb-2 block text-sm font-medium text-slate-200">Notes</label>
+          <textarea id="notes" name="notes" rows="3" class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20" placeholder="Optional notes"></textarea>
+        </div>
+        <button type="submit" class="inline-flex w-full items-center justify-center rounded-2xl bg-emerald-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-emerald-300">Save record</button>
+      </form>
+      <div id="addRecordMessage" class="mt-5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">Fill the form to create a medical record.</div>
+    </div>
+
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/40 backdrop-blur sm:p-8">
+      <h3 class="text-xl font-semibold text-white">Patient records</h3>
+      <div id="doctorResults" class="mt-4 space-y-4 text-sm text-slate-300">
+        No patient loaded yet.
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
